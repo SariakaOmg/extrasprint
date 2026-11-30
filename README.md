@@ -48,3 +48,19 @@ sudo systemctl reload apache2
 ## Vérifier que le CDN fonctionne :
 sudo systemctl status apache2 --no-pager | head -5
 curl -I http://cdn.localhost:78/patient/PAT0/qrcode.jpeg
+
+
+30 nov 2026 :
+
+    Todo Patient :
+    - rehefa miscanne de misy a propos an'i : 
+    - affichena ilay qr code : 
+    
+    
+    Probleme :
+    - atao post ilay url :
+    - de le body asiana id = PAT0 OHATRA ;
+
+    Todo Clustering :
+    - 
+

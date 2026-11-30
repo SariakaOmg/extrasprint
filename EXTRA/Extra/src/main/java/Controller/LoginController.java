@@ -59,4 +59,5 @@ public class LoginController {
             return new ModelView("LoginPatient",null);
         }
     }
+
 }

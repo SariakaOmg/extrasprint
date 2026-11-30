@@ -20,7 +20,7 @@ public class Main {
     }
 
     static final String API_GETALL  = "http://localhost:8081/Extra/Getall";
-    static final String URL_FICHE   = "http://localhost:77/patient/";   // contenu du QR code
+    static final String URL_FICHE   = "http://172.16.5.81:8081/Extra/patient?idPatient=";   // contenu du QR code
     static final String DOSSIER_CDN = "/usr/local/cdn/patient";         // où sauver les images
 
     public static void main(String[] args) throws Exception {
