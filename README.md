@@ -70,3 +70,25 @@ Application WEB Mampiasa proxy :
     - 
 
 
+
+
+redemarrage tomcat correctement : 
+/opt/tomcat/bin/shutdown.sh
+/opt/tomcat/bin/startup.sh
+
+ss -ltnp | grep 8081
+curl -v http://localhost:8081/Extra/Getall
+
+
+
+- misauvegarde anaty base : 
+
+RABBIT MQ : 
+[MESSAGE BROKER] 
+Producer (d un message)
+    -  envoie un message a partir d un queue/dans un queur
+Consumer (d un message)
+    -   recoi un message a partir d'un queue
+amin ity id iray / message de iny no alaina sy anao qr code 
+
+
