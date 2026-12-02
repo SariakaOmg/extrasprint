@@ -55,12 +55,18 @@ curl -I http://cdn.localhost:78/patient/PAT0/qrcode.jpeg
     Todo Patient :
     - rehefa miscanne de misy a propos an'i : 
     - affichena ilay qr code : 
-    
+    - API MAKA PATIENT , ahoana ni isecirusena an ilay api 
+
     
     Probleme :
     - atao post ilay url :
     - de le body asiana id = PAT0 OHATRA ;
 
     Todo Clustering :
+    - manao application web mampiasa an le proxy : 
     - 
+
+Application WEB Mampiasa proxy :
+    - 
+
 
