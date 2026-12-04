@@ -8,6 +8,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+<<<<<<< HEAD
+=======
+import java.util.ArrayList;
+>>>>>>> origin/Sprint-1
 
 public class PatientRepository {
 
@@ -130,4 +134,33 @@ public class PatientRepository {
         }
         return null;
     }
+<<<<<<< HEAD
+=======
+
+    public ArrayList<Patient> GetAllPatient(){
+        ArrayList<Patient> p = new ArrayList<>();
+        String requette = "SELECT * FROM Patient";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(requette)){
+            try (ResultSet rs = stmt.executeQuery()){
+                while (rs.next()){
+                    Timestamp dateNaissanceTs = rs.getTimestamp("DateNaissance");
+                    Patient patient = new Patient();
+                    patient.setIdPatient(rs.getString("IdPatient"));
+                    patient.setNom(rs.getString("Nom"));
+                    patient.setPrenom(rs.getString("Prenom"));
+                    patient.setAge(rs.getInt("AgePatient"));
+                    patient.setDateNaissance(dateNaissanceTs != null ? dateNaissanceTs.toLocalDateTime() : null);
+                    patient.setEmail(rs.getString("Email"));
+                    patient.setMotdePasse(rs.getString("MotdePasse"));
+                    p.add(patient);
+                }
+            } 
+        } catch (Exception e) {
+            // TODO: handle exception
+            throw new RuntimeException("Erreur lors de la recuperation de tous les patients ",e);
+        }
+        return p;
+    }
+>>>>>>> origin/Sprint-1
 }
