@@ -1,8 +1,6 @@
 package main.java.Controller;
-<<<<<<< HEAD
 import main.java.Model.Patient;
 import mg.itu.Controller;
-=======
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -10,7 +8,6 @@ import main.java.Model.Patient;
 import mg.itu.Controller;
 import mg.itu.WebRest;
 import utils.ModelView;
->>>>>>> origin/Sprint-1
 import mg.itu.URLMapping;
 import main.java.Service.*;
 import mg.itu.Param;
@@ -35,9 +32,7 @@ public class PatientController {
     public void Modifier(@Param("Patient") Patient p){
         patientService.modifierPatient(p.getIdPatient(),p);
     }
-<<<<<<< HEAD
     
-=======
     // getall
     @WebRest
     @URLMapping(value="/Getall", methode = "GET")
@@ -65,5 +60,4 @@ public class PatientController {
             return new ModelView("PatientDetail",null);
         }
     }
->>>>>>> origin/Sprint-1
 }

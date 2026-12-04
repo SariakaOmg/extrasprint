@@ -1,10 +1,7 @@
 package main.java.Service;
 
-<<<<<<< HEAD
-=======
 import java.util.ArrayList;
 
->>>>>>> origin/Sprint-1
 import main.java.Model.Patient;
 import main.java.Repository.PatientRepository;
 
@@ -36,8 +33,6 @@ public class PatientService {
         patient.setIdPatient(nouveauId);
     }
 
-<<<<<<< HEAD
-=======
     public ArrayList<Patient> GetallPatient(){
         ArrayList<Patient> p = patientRepository.GetAllPatient();
         if(p.size() == 0){
@@ -46,7 +41,6 @@ public class PatientService {
         return p;
     }
 
->>>>>>> origin/Sprint-1
     public void ajouterPatient(Patient patient) {
         if (patient == null) {
             throw new IllegalArgumentException("Le patient ne peut pas être nul.");

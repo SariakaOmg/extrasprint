@@ -8,10 +8,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
-<<<<<<< HEAD
-=======
 import java.util.ArrayList;
->>>>>>> origin/Sprint-1
 
 public class PatientRepository {
 
@@ -134,8 +131,6 @@ public class PatientRepository {
         }
         return null;
     }
-<<<<<<< HEAD
-=======
 
     public ArrayList<Patient> GetAllPatient(){
         ArrayList<Patient> p = new ArrayList<>();
@@ -162,5 +157,4 @@ public class PatientRepository {
         }
         return p;
     }
->>>>>>> origin/Sprint-1
 }

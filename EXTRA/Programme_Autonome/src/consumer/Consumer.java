@@ -5,7 +5,8 @@ import com.google.zxing.BarcodeFormat;
 import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
- 
+import com.google.zxing.WriterException;
+
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -24,7 +25,7 @@ import java.util.regex.Pattern;
 
 public class Consumer {
     private static final String QUEUE_NAME = "ids_queue";
-    private static final Pattern ID_PATTERN = Pattern.compile("\"id\"\\s*:\\s*(\\d+)");
+    private static final Pattern ID_PATTERN = Pattern.compile("\"id\"\\s*:\\s*\"?([^\",}\\s]+)\"?");
 
     static final String URL_FICHE   = "http://172.16.5.81:8081/Extra/patient?idPatient=";   // contenu du QR code
     static final String DOSSIER_CDN = "/usr/local/cdn/patient";         // où sauver les images
@@ -45,32 +46,28 @@ public class Consumer {
         System.out.println("[Consumer] En attente de messages. Ctrl+C pour arrêter.");
 
         DeliverCallback deliverCallback = (consumerTag, delivery) -> {
-            String message = new String(delivery.getBody(), StandardCharsets.UTF_8);
-            Matcher matcher = ID_PATTERN.matcher(message);
-            String itemId;
-            if (matcher.find()) {
-                itemId = matcher.group(1);
-            } else {
-                itemId = "inconnu";
-            }
-            System.out.println("[Consumer] Reçu : " + message + " -> id = " + itemId);
+    String message = new String(delivery.getBody(), StandardCharsets.UTF_8);
+    Matcher matcher = ID_PATTERN.matcher(message);
+    String itemId = matcher.find() ? matcher.group(1) : "inconnu";
 
-            // Ton traitement métier ici
-                Path dossier = Path.of(DOSSIER_CDN, itemId);
-                Files.createDirectories(dossier);
-            
-                BitMatrix matrice = new MultiFormatWriter()
-                        .encode(URL_FICHE + itemId, BarcodeFormat.QR_CODE, 300, 300);
+    System.out.println("[Consumer] Reçu : " + message + " -> id = " + itemId);
 
-                // matrice (1er argument) C'est la grille 300 × 300 de points noirs et blancs créée à la ligne précédente.
-                // writeToPath transfoeme le BigMatrix en image
-                MatrixToImageWriter.writeToPath(matrice, "JPG", dossier.resolve("qrcode.jpeg"));
-            
-                System.out.println("OK : " + itemId + " -> " + dossier.resolve("qrcode.jpeg"));
-            //
+    try {
+        Path dossier = Path.of(DOSSIER_CDN, itemId);
+        Files.createDirectories(dossier);
 
-            channel.basicAck(delivery.getEnvelope().getDeliveryTag(), false);
-        };
+        BitMatrix matrice = new MultiFormatWriter()
+                .encode(URL_FICHE + itemId, BarcodeFormat.QR_CODE, 300, 300);
+
+        MatrixToImageWriter.writeToPath(matrice, "JPG", dossier.resolve("qrcode.jpeg"));
+
+        System.out.println("OK : " + itemId + " -> " + dossier.resolve("qrcode.jpeg"));
+
+        channel.basicAck(delivery.getEnvelope().getDeliveryTag(), false);
+    } catch (WriterException e) {
+        System.err.println("[Consumer] Erreur génération QR pour id=" + itemId + " : " + e.getMessage());
+    }
+};
 
         channel.basicConsume(QUEUE_NAME, false, deliverCallback, consumerTag -> {});
     }
