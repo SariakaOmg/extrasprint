@@ -551,10 +551,10 @@ public class FrontControllerServlet extends jakarta.servlet.http.HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         Map<URLetMethodeHttps, ClasseMethodeMap> listeFiltree = this.FiltrerByUrl(request, response);
         Map<String, MapFile> fichiersUploades = this.extraireFichiers(request);
-        if (request.getDispatcherType() == jakarta.servlet.DispatcherType.FORWARD) {
-            request.getServletContext().getNamedDispatcher("jsp").forward(request, response);
-            return;
-        }
+         if (request.getDispatcherType() == jakarta.servlet.DispatcherType.FORWARD) {
+             request.getServletContext().getNamedDispatcher(this.extensionView).forward(request, response);
+             return;
+         }
         if (!listeFiltree.isEmpty()) {
             try {
                 this.TakeDonneByUrl(request, response, listeFiltree, fichiersUploades);

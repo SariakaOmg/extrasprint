@@ -1,5 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="java.util.ArrayList" %>
+<% java.util.List<?> listePatient = (java.util.List<?>) request.getAttribute("donnepatient"); %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -22,26 +22,19 @@
 <body>
 <main>
     <h1>Détails du patient</h1>
-    <%
-        ArrayList<Object> patient = (ArrayList<Object>) request.getAttribute("donnepatient");
-        if (patient != null && patient.size() >= 7) {
-    %>
+    <% if (listePatient != null && !listePatient.isEmpty()) { %>
     <table>
-        <tr><th>Âge</th><td><%= patient.get(0) == null ? "" : patient.get(0) %></td></tr>
-        <tr><th>E-mail</th><td><%= patient.get(1) == null ? "" : patient.get(1) %></td></tr>
-        <tr><th>Identifiant</th><td><%= patient.get(2) == null ? "" : patient.get(2) %></td></tr>
-        <tr><th>Mot de passe</th><td><%= patient.get(3) == null ? "" : patient.get(3) %></td></tr>
-        <tr><th>Nom</th><td><%= patient.get(4) == null ? "" : patient.get(4) %></td></tr>
-        <tr><th>Prénom</th><td><%= patient.get(5) == null ? "" : patient.get(5) %></td></tr>
-        <tr><th>Date de naissance</th><td><%= patient.get(6) == null ? "" : patient.get(6) %></td></tr>
+        <tr><th>Âge</th><td><%= listePatient.size() > 0 ? listePatient.get(0) : "" %></td></tr>
+        <tr><th>E-mail</th><td><%= listePatient.size() > 1 ? listePatient.get(1) : "" %></td></tr>
+        <tr><th>Identifiant</th><td><%= listePatient.size() > 2 ? listePatient.get(2) : "" %></td></tr>
+        <tr><th>Mot de passe</th><td><%= listePatient.size() > 3 ? listePatient.get(3) : "" %></td></tr>
+        <tr><th>Nom</th><td><%= listePatient.size() > 4 ? listePatient.get(4) : "" %></td></tr>
+        <tr><th>Prénom</th><td><%= listePatient.size() > 5 ? listePatient.get(5) : "" %></td></tr>
+        <tr><th>Date de naissance</th><td><%= listePatient.size() > 6 ? listePatient.get(6) : "" %></td></tr>
     </table>
-    <%
-        } else {
-    %>
+    <% } else { %>
     <p class="vide">Aucun patient trouvé.</p>
-    <%
-        }
-    %>
+    <% } %>
     <a href="${pageContext.request.contextPath}/">Retour à l'accueil</a>
 </main>
 </body>

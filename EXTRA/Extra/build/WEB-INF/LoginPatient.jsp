@@ -33,7 +33,7 @@
 
         <button type="submit">Se connecter</button>
     </form>
-    <p class="link">Vous n’avez pas encore de compte ? <a href="${pageContext.request.contextPath}/SignInPatient.jsp">Créer un compte</a></p>
+    <p class="link">Vous n’avez pas encore de compte ? <a href="${pageContext.request.contextPath}/">Créer un compte</a></p>
 </main>
 </body>
 </html>
