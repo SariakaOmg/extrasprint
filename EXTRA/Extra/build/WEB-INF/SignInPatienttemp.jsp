@@ -7,7 +7,7 @@
     <title>Ouverture de l'inscription</title>
 </head>
 <body>
-<form id="formPhp" action="${pageContext.request.contextPath}/SignInPatient.php" method="post">
+<form id="formPhp" action="/SignInPatient.php" method="post">
     <input type="hidden" name="chemin" value="${pageContext.request.contextPath}/inscription">
     <noscript><button type="submit">Continuer</button></noscript>
 </form>
