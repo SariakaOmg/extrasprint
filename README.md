@@ -96,9 +96,11 @@ asiana consultation dokotera
 paramatre -> temperature, tension arterielle, pousse
 ordonance
 consultation 
--> qr code -> kitihana de mamoaka ny ordonance sy parametre an le olla , aiza le etablissement nanao azy, (consultation table de jointure ), Consultation iray : parametre 1 , ordonance 1(posologie medoc(1 maraina , 1 hariva, miamypy duree oe firy jours mihinanana an ity fanafody ity))
+-> qr code -> kitihana de mamoaka ny ordonance sy parametre an le olla , aiza le etablissement nanao azy, (consultation table de jointure ), Consultation iray : parametre 1 , ordonance 1(posologie medoc(1 maraina , 1 hariva, miampy duree oe firy jours mihinanana an ity fanafody ity))
 Entite : fanafody : 
 
-Page iray manao consultation -> misafidy doko, etab, patient => ity no parametre-> ity no ordonance
+Page iray manao consultation -> misafidy dokotera, etab, patient => ity no parametre-> ity no ordonance
 
 ampiana an ilay liste consultation ilay contenu qr code
+
+
