@@ -4,8 +4,8 @@ CREATE DATABASE Extra_Medicale;
 
 Use Extra_Medicale;
 
-CREATE TABLE Patient(
-    IdPatient VARCHAR(100),
+CREATE TABLE Patient (
+    IdPatient VARCHAR(100) PRIMARY KEY,
     Nom VARCHAR(100),
     Prenom VARCHAR(100),
     AgePatient INT,
@@ -14,40 +14,50 @@ CREATE TABLE Patient(
     MotDePasse VARCHAR(100)
 );
 
-CREATE TABLE Etablissement(
-    IdEtablissement VARCHAR(100),
+CREATE TABLE Etablissement (
+    IdEtablissement VARCHAR(100) PRIMARY KEY,
     NomEtablissement VARCHAR(100)
-)
-
-CREATE TABLE Medecin(
-    IdMedecin VARCHAR(100),
-    NomMedecin VARCHAR(100),
-    IdEtablissement VARCHAR(100)
 );
 
-CREATE TABLE Consultation(
-    IdConsultation VARCHAR(100),
+CREATE TABLE Medecin (
+    IdMedecin VARCHAR(100) PRIMARY KEY,
+    NomMedecin VARCHAR(100),
+    IdEtablissement VARCHAR(100),
+    CONSTRAINT fk_medecin_etablissement
+        FOREIGN KEY (IdEtablissement) REFERENCES Etablissement(IdEtablissement)
+);
+
+CREATE TABLE Consultation (
+    IdConsultation VARCHAR(100) PRIMARY KEY,
     IdMedecin VARCHAR(100),
     IdPatient VARCHAR(100),
     DateConsultation DATE,
-    Temperature INT(10.5),
-    TensionArterielle INT(10.5),
-    Pousse INT(10.5)
+    Temperature DECIMAL(4,1),
+    TensionArterielle VARCHAR(20),
+    Pousse INT,
+    CONSTRAINT fk_consultation_medecin
+        FOREIGN KEY (IdMedecin) REFERENCES Medecin(IdMedecin),
+    CONSTRAINT fk_consultation_patient
+        FOREIGN KEY (IdPatient) REFERENCES Patient(IdPatient)
 );
 
-CREATE TABLE MedicamentPosologie(
-    IdMedicamentPosologie VARCHAR(100),
-    IdMedicament VARCHAR(100),
-    DureeConsommationEnJour INT(5),
-    IdConsultation VARCHAR1(100),
-    maraina INT(3.5),
-    Atoandro INT(3.5),
-    Hariva INT(3.5)
-);
-
-CREATE TABLE Medicament(
-    IdMedicament VARCHAR(100),
+CREATE TABLE Medicament (
+    IdMedicament VARCHAR(100) PRIMARY KEY,
     libelle VARCHAR(100)
+);
+
+CREATE TABLE MedicamentPosologie (
+    IdMedicamentPosologie VARCHAR(100) PRIMARY KEY,
+    IdMedicament VARCHAR(100),
+    DureeConsommationEnJour INT,
+    IdConsultation VARCHAR(100),
+    maraina DECIMAL(3,1),
+    Atoandro DECIMAL(3,1),
+    Hariva DECIMAL(3,1),
+    CONSTRAINT fk_posologie_medicament
+        FOREIGN KEY (IdMedicament) REFERENCES Medicament(IdMedicament),
+    CONSTRAINT fk_posologie_consultation
+        FOREIGN KEY (IdConsultation) REFERENCES Consultation(IdConsultation)
 );
 
 -- probleme :
