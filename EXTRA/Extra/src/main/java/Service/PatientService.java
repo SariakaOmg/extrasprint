@@ -2,6 +2,7 @@ package main.java.Service;
 
 import java.util.ArrayList;
 
+import main.java.Model.Consultation;
 import main.java.Model.Patient;
 import main.java.Repository.PatientRepository;
 
@@ -72,6 +73,14 @@ public class PatientService {
         // }
 
         patientRepository.Supprimer(idPatient);
+    }
+
+    public ArrayList<Consultation> getAllConsultations(String idPatient) {
+        // if (idPatient <= 0) {
+        //     throw new IllegalArgumentException("L'identifiant du patient est invalide.");
+        // }
+
+        return patientRepository.GetAllConsultation(idPatient);
     }
 
     public  boolean verifierConnexion(Patient patient) {

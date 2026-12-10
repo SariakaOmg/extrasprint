@@ -1,6 +1,7 @@
 package main.java.Repository;
 
 import main.java.Connexion.DatabaseConnection;
+import main.java.Model.Consultation;
 import main.java.Model.Patient;
 
 import java.sql.Connection;
@@ -104,6 +105,7 @@ public class PatientRepository {
         throw new RuntimeException("Erreur lors de la vérification du compte patient : " + e.getMessage(), e);
     }
     }
+
 
     public Patient GetPatient(String idPatient) {
         String sql = "SELECT IdPatient, Nom, Prenom, AgePatient, DateNaissance, Email, MotdePasse FROM Patient WHERE IdPatient = ?";

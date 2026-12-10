@@ -16,7 +16,8 @@ CREATE TABLE Patient (
 
 CREATE TABLE Etablissement (
     IdEtablissement VARCHAR(100) PRIMARY KEY,
-    NomEtablissement VARCHAR(100)
+    NomEtablissement VARCHAR(100),
+    AdresseEtablissement VARCHAR(200)
 );
 
 CREATE TABLE Medecin (
@@ -33,8 +34,8 @@ CREATE TABLE Consultation (
     IdPatient VARCHAR(100),
     DateConsultation DATE,
     Temperature DECIMAL(4,1),
-    TensionArterielle VARCHAR(20),
-    Pousse INT,
+    TensionArterielle DECIMAL(4,1),
+    Pousse DECIMAL(4,1),
     CONSTRAINT fk_consultation_medecin
         FOREIGN KEY (IdMedecin) REFERENCES Medecin(IdMedecin),
     CONSTRAINT fk_consultation_patient
@@ -49,7 +50,7 @@ CREATE TABLE Medicament (
 CREATE TABLE MedicamentPosologie (
     IdMedicamentPosologie VARCHAR(100) PRIMARY KEY,
     IdMedicament VARCHAR(100),
-    DureeConsommationEnJour INT,
+    DureeConsommationEnJour DECIMAL(4,1),
     IdConsultation VARCHAR(100),
     maraina DECIMAL(3,1),
     Atoandro DECIMAL(3,1),

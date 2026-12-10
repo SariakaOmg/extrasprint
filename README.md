@@ -103,4 +103,10 @@ Page iray manao consultation -> misafidy dokotera, etab, patient => ity no param
 
 ampiana an ilay liste consultation ilay contenu qr code
 
+ToDo:
+    - Ampiana renseignement amin'ilay Patient : 
+        - liste de consultation rehetra nataony :
+    - Page Manao Consultation:
+        - inserer consultation :
+        
 
