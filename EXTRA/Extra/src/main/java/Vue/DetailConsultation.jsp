@@ -28,14 +28,24 @@
         <h3>Tension :<%= listeOrdonance.get(6) %></h3>
         <h3>Temperature :<%= listeOrdonance.get(5) %></h3>
         <h3>Pousse :<%= listeOrdonance.get(4) %></h3>
-        <% for (int i = 10; i < listeOrdonance.size(); i++) { %>
+        <% if (listeOrdonance.size() > 12) { %>
+        <% for (int i = 12; i < listeOrdonance.size(); i++) { %>
             <h3>Medicament : <%= listeOrdonance.get(i).get(1) %></h3>
             <h3>Durée consommation : <%= listeOrdonance.get(i).get(3) %></h3>
             <h3>Maraina : <%= listeOrdonance.get(i).get(4) %></h3>
             <h3>Hariva : <%= listeOrdonance.get(i).get(5) %></h3>
             <h3>Atoandro : <%= listeOrdonance.get(i).get(6) %></h3>
         <% } %>
+        <% } else { %>
+            <h3>Aucun medicament prescrit pour cette consultation.</h3>
+        <% } %>
    <h2>Par le medecin <%= listeOrdonance.get(7) %> Dans l'etablissement <%= listeOrdonance.get(8) %> , <%= listeOrdonance.get(9) %></h2>
+   <% if (listeOrdonance.get(11).equals("Oui")) { %>
+    <a href="${pageContext.request.contextPath}/VersModifierOrdonnance?IdConsultation=<%= listeOrdonance.get(0) %>">Ajouter cette ordonnance</a>
+    <a href="${pageContext.request.contextPath}/VersModifierConsultation?IdConsultation=<%= listeOrdonance.get(0) %>">Modifier cette Consultation</a>
+    <% } else { %>
+    <h3>Vous n'etes pas le medecin qui a fait cette consultation, vous ne pouvez pas modifier cette ordonnance.</h3>
+    <% } %>
 <% } else { %>
     <p class="vide">Aucun ordonnance trouvé.</p>
 <% } %>

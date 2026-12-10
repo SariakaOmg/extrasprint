@@ -36,4 +36,22 @@ public class MedecinRepository {
         }
         return null; // Aucun médecin trouvé avec cet id
     }
+    public boolean GetMedecinByMotdePasseEtEmailetNom(Medecin medecin) {
+        String sql = "SELECT * FROM Medecin WHERE NomMedecin = ? AND MotDePasse = ? AND Email = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, medecin.getNom());
+            stmt.setString(2, medecin.getMotDePasse());
+            stmt.setString(3, medecin.getEmail());
+
+            
+            try (ResultSet rs = stmt.executeQuery()) {
+                medecin.setIdMedecin(rs.getString("IdMedecin"));
+                return rs.next(); // Retourne true si un médecin correspondant est trouvé
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur lors de la récupération du médecin avec le nom, mot de passe et email fournis", e);
+        }
+    }
 }

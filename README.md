@@ -108,5 +108,5 @@ ToDo:
         - liste de consultation rehetra nataony :
     - Page Manao Consultation:
         - inserer consultation :
-        
+        - le mdecin se connecte
 

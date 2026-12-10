@@ -18,6 +18,32 @@ import mg.itu.Param;
 @Controller
 public class ConsultationController {
     private ConsultationService consultationService = new ConsultationService();
+    private MedecinService medecinService = new MedecinService();
+    
+    @WebRest
+    @URLMapping(value = "/CreateConsultation", methode = "POST")
+    public ModelView CreateConsultation(@Param("consultation") Consultation consultation) {
+        consultationService.GenererIdNouveau(consultation);
+        consultationService.ajouterConsultation(consultation);
+        Map<String, ArrayList<Object>> model = new HashMap<>();
+        ArrayList<Object> consultationData = new ArrayList<>();
+        consultationData.add(consultation.getIdConsultation());
+        consultationData.add(consultation.getDateConsultation());
+        consultationData.add(consultation.getPatient().getNom());
+        consultationData.add(consultation.getPatient().getPrenom());
+        consultationData.add(consultation.getP().getPousse());
+        consultationData.add(consultation.getP().getTemperature());
+        consultationData.add(consultation.getP().getTension());
+        Medecin medecin = medecinService.getMedecinById(consultation.getMedecin().getIdMedecin());
+        consultationData.add(medecin.getNom());
+
+        consultationData.add(medecin.getEtablissement().getNomEtablissement());
+        consultationData.add(medecin.getEtablissement().getAdresseEtablissement());
+        consultationData.add(medecin.getIdMedecin());
+        consultationData.add("Oui");
+        model.put("medicamentPosologieList", consultationData);
+        return new ModelView("DetailConsultation", model);
+    }
     @WebRest
     @URLMapping(value = "/consultationDetail", methode = "GET")
     public ModelView consultationDetail(@Param("IdConsultation") String idConsultation) {
@@ -45,7 +71,10 @@ public class ConsultationController {
         ConsultationETmedicamentPosologieList.add(consultation.getMedecin().getEtablissement().getNomEtablissement());
         // 9 Addresse etablissement
         ConsultationETmedicamentPosologieList.add(consultation.getMedecin().getEtablissement().getAdresseEtablissement());
-        
+        // 10 Id Medecin 
+        ConsultationETmedicamentPosologieList.add(consultation.getMedecin().getIdMedecin());
+        // 11 Cette medecin ou pas
+        ConsultationETmedicamentPosologieList.add("Non");
 
         for (MedicamentPosologie mp : medicamentPosologies) {
         ArrayList<Object> mpData = new ArrayList<>();

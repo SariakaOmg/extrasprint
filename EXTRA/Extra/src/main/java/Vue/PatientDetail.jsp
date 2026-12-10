@@ -37,6 +37,7 @@
     <% } %>
     <a href="${pageContext.request.contextPath}/">Retour à l'accueil</a>
     <a href="${pageContext.request.contextPath}/consultation?IdPatient=${listePatient.size() > 2 ? listePatient.get(2) : ""}">Voir les Consultations de cette Patient</a>
+    <a href="${pageContext.request.contextPath}/VersLoginMedecin?IdPatient=${listePatient.size() > 2 ? listePatient.get(2) : ""}">Créer une Consultation pour cette Patient</a>
 </main>
 </body>
 </html>

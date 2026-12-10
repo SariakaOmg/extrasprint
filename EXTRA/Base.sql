@@ -20,10 +20,14 @@ CREATE TABLE Etablissement (
     AdresseEtablissement VARCHAR(200)
 );
 
+
+
 CREATE TABLE Medecin (
     IdMedecin VARCHAR(100) PRIMARY KEY,
     NomMedecin VARCHAR(100),
     IdEtablissement VARCHAR(100),
+    MotDePasse VARCHAR(100),
+    Email VARCHAR(100),
     CONSTRAINT fk_medecin_etablissement
         FOREIGN KEY (IdEtablissement) REFERENCES Etablissement(IdEtablissement)
 );

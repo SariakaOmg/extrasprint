@@ -15,6 +15,21 @@ public class ConsultationRepository {
     PatientRepository patientRepository;
     MedecinRepository medecinRepository;
 
+    public String getDernierIdConsultation() {
+        String sql = "SELECT IdConsultation FROM Consultation ORDER BY LENGTH(IdConsultation) DESC, IdConsultation DESC LIMIT 1";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            if (rs.next()) {
+                return rs.getString("IdConsultation");
+            }
+            return ""; // table vide
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur lors de la récupération du dernier id consultation : " + e.getMessage(), e);
+        }
+    }
+
     // Implementation of the ConsultationRepository class
     public ArrayList<Consultation> GetAllConsultation(String idPatient) {
         ArrayList<Consultation> consultations = new ArrayList<>();
@@ -73,5 +88,24 @@ public class ConsultationRepository {
             throw new RuntimeException("Erreur lors de la récupération de la consultation avec l'id " + idConsultation, e);
         }
         return null; // Aucun consultation trouvé avec cet id
+    }
+
+    public void ajouterConsultation(Consultation consultation) {
+        String sql = "INSERT INTO Consultation (IdConsultation, IdPatient, IdMedecin, DateConsultation, Tension, Temperature, Pousse) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, consultation.getIdConsultation());
+            stmt.setString(2, consultation.getPatient().getIdPatient());
+            stmt.setString(3, consultation.getMedecin().getIdMedecin());
+            stmt.setTimestamp(4, Timestamp.valueOf(consultation.getDateConsultation()));
+            stmt.setDouble(5, consultation.getP().getTension());
+            stmt.setDouble(6, consultation.getP().getTemperature());
+            stmt.setDouble(7, consultation.getP().getPousse());
+
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur lors de l'ajout de la consultation avec l'id " + consultation.getIdConsultation(), e);
+        }
     }
 }

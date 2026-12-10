@@ -1,11 +1,15 @@
 package main.java.Model;
 import java.time.LocalDateTime;
+import mg.itu.ObjetDansObjet;
 
 public class Consultation {
     private String IdConsultation;
+    @ObjetDansObjet
     private Patient patient;
+    @ObjetDansObjet
     private Medecin medecin;
     private LocalDateTime DateConsultation;
+    @ObjetDansObjet
     private Parametre p;
     
     public Consultation(String idConsultation, Patient patient, Medecin medecin, LocalDateTime dateConsultation,

@@ -1,8 +1,12 @@
 package main.java.Model;
+import mg.itu.ObjetDansObjet;
+
 public class MedicamentPosologie {
     private String IdMedicamentPosologie;
+    @ObjetDansObjet
     private Medicament medicament;
     private double durreeConsom;
+    @ObjetDansObjet
     private Consultation consultation;
     private double Maraina;
     private double Hariva;
