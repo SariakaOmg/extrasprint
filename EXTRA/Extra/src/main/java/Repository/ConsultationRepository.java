@@ -1,6 +1,7 @@
 package main.java.Repository;
 import main.java.Connexion.DatabaseConnection;
 import main.java.Model.Consultation;
+import main.java.Model.Parametre;
 import main.java.Model.Patient;
 
 import java.sql.Connection;
@@ -43,8 +44,8 @@ public class ConsultationRepository {
                 while (rs.next()) {
                     Consultation consultation = new Consultation();
                     consultation.setIdConsultation(rs.getString("IdConsultation"));
-                    consultation.Patient(patientRepository.GetPatient(rs.getString("IdPatient")));
-                    consultation.Medecin(medecinRepository.GetMedecin(rs.getString("IdMedecin")));
+                    consultation.setPatient(patientRepository.GetPatient(rs.getString("IdPatient")));
+                    consultation.setMedecin(medecinRepository.GetMedecin(rs.getString("IdMedecin")));
                     Timestamp dateConsultationTs = rs.getTimestamp("DateConsultation");
                     consultation.setDateConsultation(dateConsultationTs != null ? dateConsultationTs.toLocalDateTime() : null);
                     Parametre p = new Parametre();
@@ -72,8 +73,8 @@ public class ConsultationRepository {
                 if (rs.next()) {
                     Consultation consultation = new Consultation();
                     consultation.setIdConsultation(rs.getString("IdConsultation"));
-                    consultation.Patient(patientRepository.GetPatient(rs.getString("IdPatient")));
-                    consultation.Medecin(medecinRepository.GetMedecin(rs.getString("IdMedecin")));
+                    consultation.setPatient(patientRepository.GetPatient(rs.getString("IdPatient")));
+                    consultation.setMedecin(medecinRepository.GetMedecin(rs.getString("IdMedecin")));
                     Timestamp dateConsultationTs = rs.getTimestamp("DateConsultation");
                     consultation.setDateConsultation(dateConsultationTs != null ? dateConsultationTs.toLocalDateTime() : null);
                     Parametre p = new Parametre();
@@ -108,4 +109,5 @@ public class ConsultationRepository {
             throw new RuntimeException("Erreur lors de l'ajout de la consultation avec l'id " + consultation.getIdConsultation(), e);
         }
     }
+
 }

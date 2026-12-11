@@ -4,11 +4,12 @@ import java.util.ArrayList;
 
 import main.java.Model.Consultation;
 import main.java.Model.Patient;
-import main.java.Repository.PatientRepository;
+import main.java.Repository.*;
 
 public class PatientService {
 
-    private final PatientRepository patientRepository;
+    private PatientRepository patientRepository;
+    private ConsultationRepository consultationRepository;
 
     public PatientService(PatientRepository patientRepository) {
         this.patientRepository = patientRepository;
@@ -80,7 +81,7 @@ public class PatientService {
         //     throw new IllegalArgumentException("L'identifiant du patient est invalide.");
         // }
 
-        return patientRepository.GetAllConsultation(idPatient);
+        return consultationRepository.GetAllConsultation(idPatient);
     }
 
     public  boolean verifierConnexion(Patient patient) {

@@ -80,7 +80,7 @@ public class PatientController {
             //13
             donnees2.add(consultation.getDateConsultation());
             //14
-            donnees2.add(consultation.getP().getIdParametre());
+            donnees2.add("tss ilavana azy");
             //15
             donnees2.add(consultation.getP().getTension());
             //16

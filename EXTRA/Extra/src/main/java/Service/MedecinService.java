@@ -13,6 +13,6 @@ public class MedecinService {
     }
 
     public Medecin getMedecinById(String idMedecin) {
-        return medecinRepository.getMedecinById(idMedecin);
+        return medecinRepository.GetMedecin(idMedecin);
     }
 }
