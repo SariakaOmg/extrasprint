@@ -13,6 +13,10 @@ public class MedicamentPosologieService {
         this.medicamentPosologieRepository = new MedicamentPosologieRepository();
     }
     public ArrayList<MedicamentPosologie> getAllMedicamentPosologie(String idConsultation) {
-        return medicamentPosologieRepository.getAllMedicamentPosologie(idConsultation);
+        return medicamentPosologieRepository.GetAllMedicamentPosologie(idConsultation);
+    }
+
+    public void AjouterMedicamentPosologie(main.java.Model.MedicamentPosologie medicamentPosologie) {
+        medicamentPosologieRepository.AjouterMedicamentPosologie(medicamentPosologie);
     }
 }

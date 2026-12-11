@@ -18,28 +18,36 @@ import mg.itu.Param;
 public class ConsultationController {
     private ConsultationService consultationService = new ConsultationService();
     private MedecinService medecinService = new MedecinService();
-    
+    private MedicamentService medicamentService = new MedicamentService();
+    @WebRest
+    @URLMapping(value = "/AjouterOrdonnance", methode = "POST")
+    public ModelView AjouterOrdonance(@Param("medicamentposologie") MedicamentPosologie medicamentposologie){
+        new MedicamentPosologieService().AjouterMedicamentPosologie(medicamentposologie);
+        Map<String, ArrayList<Object>> model = new HashMap<>();
+        ArrayList<Object> idCons = new ArrayList<>();
+        idCons.add(medicamentposologie.getConsultation().getIdConsultation());
+        model.put("IdConsultation", idCons);
+        return new ModelView("AjoutOrdonance", model);
+    }
+
     @WebRest
     @URLMapping(value = "/VersModifierOrdonnance", methode = "GET")
-    public ModelView VersModifierOrdonnance(@Param("IdConsultation") String idConsultation, MaSession session) {
+    public ModelView VersModifierOrdonnance(@Param("IdConsultation") String idConsultation) {
         Consultation consultation = consultationService.getConsultationById(idConsultation);
+        ArrayList<Medicament> AllMedicament = medicamentService.GetAllMedicament();
         Map<String, ArrayList<Object>> model = new HashMap<>();
-        ArrayList<Object> consultationData = new ArrayList<>();
-        consultationData.add(consultation.getIdConsultation());
-        consultationData.add(consultation.getDateConsultation());
-        consultationData.add(consultation.getPatient().getNom());
-        consultationData.add(consultation.getPatient().getPrenom());
-        consultationData.add(consultation.getP().getPousse());
-        consultationData.add(consultation.getP().getTemperature());
-        consultationData.add(consultation.getP().getTension());
-        Medecin medecin = medecinService.getMedecinById(consultation.getMedecin().getIdMedecin());
-        consultationData.add(medecin.getNom());
-
-        consultationData.add(medecin.getEtablissement().getNomEtablissement());
-        consultationData.add(medecin.getEtablissement().getAdresseEtablissement());
-        consultationData.add(medecin.getIdMedecin());
-        model.put("medicamentPosologieList", consultationData);
-        return new ModelView("ModifierOrdonnance", model);
+        ArrayList<Object> idCons = new ArrayList<>();
+        idCons.add(idConsultation);
+        ArrayList<Object> MedicamnetList = new ArrayList<>();
+        for (Medicament medicament : AllMedicament) {
+            ArrayList<Object> medicamentData = new ArrayList<>();
+            medicamentData.add(medicament.getIdMedicament());
+            medicamentData.add(medicament.getNomMedicament());
+            MedicamnetList.add(medicamentData);
+        }
+        model.put("IdConsultation", idCons);
+        model.put("MedicamentList", MedicamnetList);
+        return new ModelView("AjoutOrdonance", model);
     }
     
     @WebRest
