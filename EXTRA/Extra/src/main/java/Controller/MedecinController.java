@@ -16,17 +16,20 @@ import main.java.Service.*;
 public class MedecinController {
     @WebRest
     @URLMapping(value = "/VersLoginMedecin", methode = "GET")
-    public ModelView VersLoginMedecin(@Param("IdPatient") String idPatient) {
+    public ModelView VersLoginMedecin(@Param("IdPatient") String idPatient, MaSession session) {
         Map<String, ArrayList<Object>> model = new HashMap<>();
         ArrayList<Object> patientData = new ArrayList<>();
         patientData.add(idPatient);
         model.put("IdPatient", patientData);
+        if (session.getAttribute("userConnecte") != null) {
+        return new ModelView("CreateConsultation", model);
+        }
         return new ModelView("LoginMedecin", model);
     }
 
     @WebRest
     @URLMapping(value = "/LoginMedecin", methode = "POST")
-    public ModelView LoginMedecin(@Param("medecin") Medecin medecin, @Param("IdPatient") String idPatient) {
+    public ModelView LoginMedecin(@Param("medecin") Medecin medecin, @Param("IdPatient") String idPatient, MaSession session) {
         MedecinService medecinService = new MedecinService();
         boolean isAuthenticated = medecinService.authenticateMedecin(medecin);
         if (isAuthenticated) {
@@ -34,7 +37,9 @@ public class MedecinController {
             Map<String, ArrayList<Object>> model = new HashMap<>();
             ArrayList<Object> patientData = new ArrayList<>();
             patientData.add(idPatient);
-            patientData.add(medecin.getIdMedecin());
+            // patientData.add(medecin.getIdMedecin());
+            session.setAttribute("IdMedecin", medecin.getIdMedecin());
+            session.setAttribute("role", "medecin");
             model.put("IdPatientEtIdMedecin", patientData);
             return new ModelView("CreateConsultation", model);
         } else {
