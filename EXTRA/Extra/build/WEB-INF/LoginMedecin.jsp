@@ -8,7 +8,7 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="${pageContext.request.contextPath}/LoginMedecin" method="post">
+    <form action="<%= request.getContextPath() %>/LoginMedecin" method="post">
     <h1>Formulaire Connexion Medecin</h1>
     <input type="hidden" name="IdPatient" value="<%= listePatient.size() > 0 ? listePatient.get(0) : "" %>">
     Nom : <input type="text" name="Nom_medecin" required><br>

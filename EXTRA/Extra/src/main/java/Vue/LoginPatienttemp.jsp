@@ -8,8 +8,8 @@
 </head>
 <body>
 
-<form id="formPhp" action="${pageContext.request.contextPath}/LoginPatient.php" method="POST">
-    <input type="hidden" name="chemin" id="chemin" value="${pageContext.request.contextPath}/login">
+<form id="formPhp" action="<%= request.getContextPath() %>/LoginPatient.php" method="POST">
+    <input type="hidden" name="chemin" id="chemin" value="<%= request.getContextPath() %>/login">
     <noscript><button type="submit">Continuer</button></noscript>
 </form>
 <script>document.getElementById('formPhp').submit();</script>

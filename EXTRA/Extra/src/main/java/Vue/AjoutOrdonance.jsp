@@ -23,7 +23,7 @@
 </head>
 <body>
 <main>
-<form action="${pageContext.request.contextPath}/AjouterOrdonnance" method="post">
+<form action="<%= request.getContextPath() %>/AjouterOrdonnance" method="post">
 <h1>Formulaire Ajout Ordonance</h1>
 <input type="hidden" name="IdConsultation_consultation_medicamentposologie" value="<%= IdConsultation.get(0) %>">
 <label for="medicament"> Medicament : </label>

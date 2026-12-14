@@ -34,7 +34,7 @@
             </thead>
             <tbody>
                 <% for (Object consultation : listeConsultation) { %>
-                <tr onclick="window.location='${pageContext.request.contextPath}/consultationDetail?IdConsultation=<%= ((java.util.List<?>) consultation).get(0) %>'" style="cursor:pointer;">
+                <tr onclick="window.location='<%= request.getContextPath() %>/consultationDetail?IdConsultation=<%= ((java.util.List<?>) consultation).get(0) %>'" style="cursor:pointer;">
                     <td><%= ((java.util.List<?>) consultation).get(13) %></td>
                     <td><%= ((java.util.List<?>) consultation).get(9) %></td>
                     <td><%= ((java.util.List<?>) consultation).get(2) %></td>

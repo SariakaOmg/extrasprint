@@ -38,7 +38,7 @@ public class MedecinController {
             patientData.add(idPatient);
             session.setAttribute("IdMedecin", medecin.getIdMedecin());
             session.setAttribute("role", "medecin");
-            model.put("IdPatientEtIdMedecin", patientData);
+            model.put("IdPatient", patientData);
             return new ModelView("CreateConsultation", model);
         } else {
             // Authentication failed, show an error message

@@ -34,7 +34,7 @@ public class ConsultationRepository {
     // Implementation of the ConsultationRepository class
     public ArrayList<Consultation> GetAllConsultation(String idPatient) {
         ArrayList<Consultation> consultations = new ArrayList<>();
-        String sql = "SELECT IdConsultation, IdPatient, IdMedecin, DateConsultation, Tension, Temperature, Pousse FROM Consultation WHERE IdPatient = ?";
+        String sql = "SELECT IdConsultation, IdPatient, IdMedecin, DateConsultation, TensionArterielle, Temperature, Pousse FROM Consultation WHERE IdPatient = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
@@ -49,7 +49,7 @@ public class ConsultationRepository {
                     Timestamp dateConsultationTs = rs.getTimestamp("DateConsultation");
                     consultation.setDateConsultation(dateConsultationTs != null ? dateConsultationTs.toLocalDateTime() : null);
                     Parametre p = new Parametre();
-                    p.setTension(rs.getDouble("Tension"));
+                    p.setTension(rs.getDouble("TensionArterielle"));
                     p.setTemperature(rs.getDouble("Temperature"));
                     p.setPousse(rs.getDouble("Pousse"));
                     consultation.setP(p);
@@ -63,7 +63,7 @@ public class ConsultationRepository {
     }
 
     public Consultation getConsultationById(String idConsultation) {
-        String sql = "SELECT IdConsultation, IdPatient, IdMedecin, DateConsultation, Tension, Temperature, Pousse FROM Consultation WHERE IdConsultation = ?";
+        String sql = "SELECT IdConsultation, IdPatient, IdMedecin, DateConsultation, TensionArterielle, Temperature, Pousse FROM Consultation WHERE IdConsultation = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
@@ -78,7 +78,7 @@ public class ConsultationRepository {
                     Timestamp dateConsultationTs = rs.getTimestamp("DateConsultation");
                     consultation.setDateConsultation(dateConsultationTs != null ? dateConsultationTs.toLocalDateTime() : null);
                     Parametre p = new Parametre();
-                    p.setTension(rs.getDouble("Tension"));
+                    p.setTension(rs.getDouble("TensionArterielle"));
                     p.setTemperature(rs.getDouble("Temperature"));
                     p.setPousse(rs.getDouble("Pousse"));
                     consultation.setP(p);
@@ -106,7 +106,8 @@ public class ConsultationRepository {
 
             stmt.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Erreur lors de l'ajout de la consultation avec l'id " + consultation.getIdConsultation(), e);
+            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de l'ajout de la consultation avec l'id " + consultation.getIdConsultation()+ ":" + e.getMessage(), e);
         }
     }
 

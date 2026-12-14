@@ -26,7 +26,7 @@
 <main>
     <h1>Créer un compte</h1>
     <p>Renseignez vos informations pour rejoindre votre espace patient.</p>
-    <form action="${pageContext.request.contextPath}/inscription" method="get" accept-charset="UTF-8">
+    <form action="<%= request.getContextPath() %>/inscription" method="get" accept-charset="UTF-8">
         <div class="fields">
             <div>
                 <label for="nom">Nom</label>
@@ -57,7 +57,7 @@
 
         <button type="submit">Créer mon compte</button>
     </form>
-    <p class="link">Vous avez déjà un compte ? <a href="${pageContext.request.contextPath}/login">Se connecter</a></p>
+    <p class="link">Vous avez déjà un compte ? <a href="<%= request.getContextPath() %>/login">Se connecter</a></p>
 </main>
 </body>
 </html>

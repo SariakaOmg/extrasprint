@@ -24,7 +24,7 @@
 <main>
     <h1>Connexion</h1>
     <p>Accédez à votre espace patient.</p>
-    <form action="${pageContext.request.contextPath}/login" method="get" accept-charset="UTF-8">
+    <form action="<%= request.getContextPath() %>/login" method="get" accept-charset="UTF-8">
         <label for="email">Adresse e-mail</label>
         <input type="email" id="email" name="email_patient" autocomplete="email" required>
 
@@ -33,7 +33,7 @@
 
         <button type="submit">Se connecter</button>
     </form>
-    <p class="link">Vous n’avez pas encore de compte ? <a href="${pageContext.request.contextPath}/">Créer un compte</a></p>
+    <p class="link">Vous n’avez pas encore de compte ? <a href="<%= request.getContextPath() %>/">Créer un compte</a></p>
 </main>
 </body>
 </html>
