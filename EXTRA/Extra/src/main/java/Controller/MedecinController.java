@@ -36,7 +36,6 @@ public class MedecinController {
             Map<String, ArrayList<Object>> model = new HashMap<>();
             ArrayList<Object> patientData = new ArrayList<>();
             patientData.add(idPatient);
-            // patientData.add(medecin.getIdMedecin());
             session.setAttribute("IdMedecin", medecin.getIdMedecin());
             session.setAttribute("role", "medecin");
             model.put("IdPatientEtIdMedecin", patientData);

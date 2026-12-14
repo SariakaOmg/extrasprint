@@ -24,7 +24,7 @@ public class MedecinRepository {
                 if (rs.next()) {
                     Medecin medecin = new Medecin();
                     medecin.setIdMedecin(rs.getString("IdMedecin"));
-                    medecin.setNom(rs.getString("NomMedecin"));
+                    medecin.setNom(rs.getString("NomMedecin"));sz
                     String idEtablissement = rs.getString("IdEtablissement");
                     EtablissementRepository etablissementRepository = new EtablissementRepository();
                     medecin.setEtablissement(etablissementRepository.GetEtablissement(idEtablissement));
