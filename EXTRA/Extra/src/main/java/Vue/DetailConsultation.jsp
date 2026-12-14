@@ -30,11 +30,12 @@
         <h3>Pousse :<%= listeOrdonance.get(4) %></h3>
         <% if (listeOrdonance.size() > 12) { %>
         <% for (int i = 12; i < listeOrdonance.size(); i++) { %>
-            <h3>Medicament : <%= listeOrdonance.get(i).get(1) %></h3>
-            <h3>Durée consommation : <%= listeOrdonance.get(i).get(3) %></h3>
-            <h3>Maraina : <%= listeOrdonance.get(i).get(4) %></h3>
-            <h3>Hariva : <%= listeOrdonance.get(i).get(5) %></h3>
-            <h3>Atoandro : <%= listeOrdonance.get(i).get(6) %></h3>
+            <% java.util.List<?> med = (java.util.List<?>) listeOrdonance.get(i); %>
+            <h3>Medicament : <%= med.get(1) %></h3>
+            <h3>Durée consommation : <%= med.get(3) %></h3>
+            <h3>Maraina : <%= med.get(4) %></h3>
+            <h3>Hariva : <%= med.get(5) %></h3>
+            <h3>Atoandro : <%= med.get(6) %></h3>
         <% } %>
         <% } else { %>
             <h3>Aucun medicament prescrit pour cette consultation.</h3>

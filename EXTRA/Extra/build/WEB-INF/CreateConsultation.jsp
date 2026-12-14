@@ -1,5 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<% java.util.List<?> listePatient = (java.util.List<?>) request.getAttribute("IdPatientEtIdMedecin"); %>
+<% java.util.List<?> listePatient = (java.util.List<?>) request.getAttribute("IdPatient"); %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
