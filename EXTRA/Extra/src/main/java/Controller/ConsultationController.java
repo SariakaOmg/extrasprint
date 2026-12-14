@@ -129,7 +129,6 @@ public class ConsultationController {
             mpData.add(mp.getConsultation().getIdConsultation());
             
             ConsultationETmedicamentPosologieList.add(mpData);
-        
         }
         model.put("medicamentPosologieList", ConsultationETmedicamentPosologieList);
         return new ModelView("DetailConsultation", model);

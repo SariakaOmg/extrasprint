@@ -92,7 +92,7 @@ public class ConsultationRepository {
     }
 
     public void ajouterConsultation(Consultation consultation) {
-        String sql = "INSERT INTO Consultation (IdConsultation, IdPatient, IdMedecin, DateConsultation, Tension, Temperature, Pousse) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Consultation (IdConsultation, IdPatient, IdMedecin, DateConsultation, TensionArterielle, Temperature, Pousse) VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
