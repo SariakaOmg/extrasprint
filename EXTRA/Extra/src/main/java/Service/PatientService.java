@@ -8,8 +8,8 @@ import main.java.Repository.*;
 
 public class PatientService {
 
-    private PatientRepository patientRepository;
-    private ConsultationRepository consultationRepository;
+    private PatientRepository patientRepository = new PatientRepository();
+    private ConsultationRepository consultationRepository = new ConsultationRepository();
 
     public PatientService(PatientRepository patientRepository) {
         this.patientRepository = patientRepository;

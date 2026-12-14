@@ -19,7 +19,7 @@ public class ConsultationController {
     private ConsultationService consultationService = new ConsultationService();
     private MedecinService medecinService = new MedecinService();
     private MedicamentService medicamentService = new MedicamentService();
-    @WebRest
+
     @URLMapping(value = "/AjouterOrdonnance", methode = "POST")
     public ModelView AjouterOrdonance(@Param("medicamentposologie") MedicamentPosologie medicamentposologie){
         new MedicamentPosologieService().AjouterMedicamentPosologie(medicamentposologie);
@@ -30,7 +30,6 @@ public class ConsultationController {
         return new ModelView("AjoutOrdonance", model);
     }
 
-    @WebRest
     @URLMapping(value = "/VersModifierOrdonnance", methode = "GET")
     public ModelView VersModifierOrdonnance(@Param("IdConsultation") String idConsultation) {
         Consultation consultation = consultationService.getConsultationById(idConsultation);
@@ -50,10 +49,11 @@ public class ConsultationController {
         return new ModelView("AjoutOrdonance", model);
     }
     
-    @WebRest
     @URLMapping(value = "/CreateConsultation", methode = "POST")
-    public ModelView CreateConsultation(@Param("consultation") Consultation consultation) {
+    public ModelView CreateConsultation(@Param("consultation") Consultation consultation, MaSession session) {
         consultationService.GenererIdNouveau(consultation);
+        Medecin medecin1 = medecinService.getMedecinById((String) session.getAttribute("IdMedecin"));
+        consultation.setMedecin(medecin1);
         consultationService.ajouterConsultation(consultation);
         Map<String, ArrayList<Object>> model = new HashMap<>();
         ArrayList<Object> consultationData = new ArrayList<>();
@@ -74,7 +74,6 @@ public class ConsultationController {
         model.put("medicamentPosologieList", consultationData);
         return new ModelView("DetailConsultation", model);
     }
-    @WebRest
     @URLMapping(value = "/consultationDetail", methode = "GET")
     public ModelView consultationDetail(@Param("IdConsultation") String idConsultation, MaSession session) {
         Consultation consultation = consultationService.getConsultationById(idConsultation);
@@ -104,7 +103,7 @@ public class ConsultationController {
         // 10 Id Medecin 
         ConsultationETmedicamentPosologieList.add(consultation.getMedecin().getIdMedecin());
         // 11 Cette medecin ou pas
-        if (session.getAttribute("userConnecte") != null && session.getAttribute("userConnecte").equals(consultation.getMedecin().getIdMedecin())) {
+        if (session.getAttribute("IdMedecin") != null && session.getAttribute("IdMedecin").equals(consultation.getMedecin().getIdMedecin())) {
             ConsultationETmedicamentPosologieList.add("Oui");
         } else {
             ConsultationETmedicamentPosologieList.add("Non");

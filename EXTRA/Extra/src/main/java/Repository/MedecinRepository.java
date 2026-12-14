@@ -47,9 +47,12 @@ public class MedecinRepository {
 
             
             try (ResultSet rs = stmt.executeQuery()) {
+            if (rs.next()) {
                 medecin.setIdMedecin(rs.getString("IdMedecin"));
-                return rs.next(); // Retourne true si un médecin correspondant est trouvé
+                return true;
             }
+            return false;
+        }
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la récupération du médecin avec le nom, mot de passe et email fournis", e);
         }

@@ -37,13 +37,11 @@ public class PatientController {
     }
     
     // getall
-    @WebRest
     @URLMapping(value="/Getall", methode = "GET")
     public ArrayList<Patient> GetAll(){
         return patientService.GetallPatient();
     }
 
-    @WebRest
     @URLMapping(value="/consultation", methode = "GET")
     public ModelView GetAllConsultationPatient(@Param("IdPatient") String idPatient){
         ArrayList<Consultation> consultations = patientService.getAllConsultations(idPatient);

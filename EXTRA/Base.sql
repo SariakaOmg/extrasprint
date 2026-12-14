@@ -20,8 +20,6 @@ CREATE TABLE Etablissement (
     AdresseEtablissement VARCHAR(200)
 );
 
-
-
 CREATE TABLE Medecin (
     IdMedecin VARCHAR(100) PRIMARY KEY,
     NomMedecin VARCHAR(100),
@@ -71,3 +69,28 @@ CREATE TABLE MedicamentPosologie (
 -- ou mettre la posologie quantite a manger pendant une journee car cela peut varier :
 
 
+-- 1. Insertion dans Etablissement (ETA1, ETA2, ...)
+INSERT INTO Etablissement (IdEtablissement, NomEtablissement, AdresseEtablissement) VALUES
+('ETA1', 'Clinique Saint-Luc', 'Rue Ratsimilaho, Antananarivo'),
+('ETA2', 'Centre Medical Soarano', 'Avenue de l Independance, Antananarivo'),
+('ETA3', 'Hopital Universitaire Analakely', 'Rue Rainitovo, Antananarivo');
+
+-- 2. Insertion dans Patient (PAT1, PAT2, ...)
+INSERT INTO Patient (IdPatient, Nom, Prenom, AgePatient, DateNaissance, Email, MotDePasse) VALUES
+('PAT1', 'Rakoto', 'Fanja', 24, '2002-05-14', 'fanja.rakoto@example.mg', 'pass_pat1'),
+('PAT2', 'Andria', 'Mialy', 31, '1995-09-22', 'mialy.andria@example.mg', 'pass_pat2'),
+('PAT3', 'Rabe', 'Hery', 19, '2007-02-10', 'hery.rabe@example.mg', 'pass_pat3'),
+('PAT4', 'Rasoa', 'Noro', 42, '1984-11-03', 'noro.rasoa@example.mg', 'pass_pat4');
+
+-- 3. Insertion dans Medecin (MED1, MED2, ...)
+INSERT INTO Medecin (IdMedecin, NomMedecin, IdEtablissement, MotDePasse, Email) VALUES
+('MED1', 'DrRandria', 'ETA1', 'pass_med1', 'dr.randria@example.mg'),
+('MED2', 'Dr. Ravelo', 'ETA2', 'pass_med2', 'dr.ravelo@example.mg'),
+('MED3', 'Dr. Razafy', 'ETA3', 'pass_med3', 'dr.razafy@example.mg');
+
+-- 4. Insertion dans Medicament
+INSERT INTO Medicament (IdMedicament, libelle) VALUES
+('MEDC1', 'Paracetamol 500mg'),
+('MEDC2', 'Amoxicilline 1g'),
+('MEDC3', 'Ibuprofene 400mg'),
+('MEDC4', 'Omeprazole 20mg');

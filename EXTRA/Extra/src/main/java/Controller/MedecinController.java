@@ -14,20 +14,19 @@ import main.java.Service.*;
 
 @Controller
 public class MedecinController {
-    @WebRest
+
     @URLMapping(value = "/VersLoginMedecin", methode = "GET")
     public ModelView VersLoginMedecin(@Param("IdPatient") String idPatient, MaSession session) {
         Map<String, ArrayList<Object>> model = new HashMap<>();
         ArrayList<Object> patientData = new ArrayList<>();
         patientData.add(idPatient);
         model.put("IdPatient", patientData);
-        if (session.getAttribute("userConnecte") != null) {
+        if (session.getAttribute("IdMedecin") != null) {
         return new ModelView("CreateConsultation", model);
         }
         return new ModelView("LoginMedecin", model);
     }
 
-    @WebRest
     @URLMapping(value = "/LoginMedecin", methode = "POST")
     public ModelView LoginMedecin(@Param("medecin") Medecin medecin, @Param("IdPatient") String idPatient, MaSession session) {
         MedecinService medecinService = new MedecinService();
