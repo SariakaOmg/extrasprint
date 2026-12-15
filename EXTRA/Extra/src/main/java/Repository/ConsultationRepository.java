@@ -16,6 +16,42 @@ public class ConsultationRepository {
     PatientRepository patientRepository = new PatientRepository();
     MedecinRepository medecinRepository = new MedecinRepository();
 
+    public void modifierConsultation(Consultation consultation) {
+    String sql = "UPDATE Consultation SET DateConsultation = ?, TensionArterielle = ?, Temperature = ?, Pousse = ? WHERE IdConsultation = ?";
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setTimestamp(1, Timestamp.valueOf(consultation.getDateConsultation()));
+        stmt.setDouble(2, consultation.getP().getTension());
+        stmt.setDouble(3, consultation.getP().getTemperature());
+        stmt.setDouble(4, consultation.getP().getPousse());
+        stmt.setString(5, consultation.getIdConsultation());
+
+        stmt.executeUpdate();
+    } catch (SQLException e) {
+        throw new RuntimeException("Erreur lors de la modification de la consultation " + consultation.getIdConsultation() + " : " + e.getMessage(), e);
+    }
+    }
+
+    public void supprimerConsultation(String idConsultation) {
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement s1 = conn.prepareStatement("DELETE FROM MedicamentPosologie WHERE IdConsultation = ?");
+                 PreparedStatement s2 = conn.prepareStatement("DELETE FROM Consultation WHERE IdConsultation = ?")) {
+                s1.setString(1, idConsultation);
+                s1.executeUpdate();
+                s2.setString(1, idConsultation);
+                s2.executeUpdate();
+                conn.commit();
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur lors de la suppression de la consultation " + idConsultation + " : " + e.getMessage(), e);
+        }
+    }
+
     public String getDernierIdConsultation() {
         String sql = "SELECT IdConsultation FROM Consultation ORDER BY LENGTH(IdConsultation) DESC, IdConsultation DESC LIMIT 1";
         try (Connection conn = DatabaseConnection.getConnection();

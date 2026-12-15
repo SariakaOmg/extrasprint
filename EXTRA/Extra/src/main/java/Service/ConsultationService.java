@@ -13,6 +13,14 @@ public class ConsultationService{
     private ConsultationRepository consultationRepository;
     private  MedecinService medecinService;
 
+    public void modifierConsultation(Consultation consultation) {
+    consultationRepository.modifierConsultation(consultation);
+    }
+
+    public void supprimerConsultation(String idConsultation) {
+        consultationRepository.supprimerConsultation(idConsultation);
+    }
+
     public ArrayList<Object> MettreDansArrayList(Consultation consultation){
         ArrayList<Object> consultationData = new ArrayList<>();
         consultationData.add(consultation.getIdConsultation());

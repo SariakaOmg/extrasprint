@@ -134,4 +134,97 @@ public class ConsultationController {
         return new ModelView("DetailConsultation", model);
 
     }
+
+
+    @URLMapping(value = "/VersModifierConsultation", methode = "GET")
+public ModelView VersModifierConsultation(@Param("IdConsultation") String idConsultation, MaSession session) {
+    Consultation c = consultationService.getConsultationById(idConsultation);
+    // verifierMedecin(c, session);
+
+    Object idSession = session.getAttribute("IdMedecin");
+    if (idSession == null || !idSession.equals(c.getMedecin().getIdMedecin())) {
+        throw new RuntimeException("Vous n'etes pas le medecin qui a fait cette consultation");
+    }else {
+    ArrayList<Object> data = new ArrayList<>();
+    data.add(c.getIdConsultation());                              // 0
+    data.add(c.getDateConsultation().toLocalDate().toString());   // 1 (yyyy-MM-dd)
+    data.add(c.getP().getTension());                              // 2
+    data.add(c.getP().getTemperature());                          // 3
+    data.add(c.getP().getPousse());                               // 4
+
+    Map<String, ArrayList<Object>> model = new HashMap<>();
+    model.put("ConsultationModif", data);
+    return new ModelView("ModifierConsultation", model);
+    }
+}
+
+// Enregistre la modification puis réaffiche le détail
+@URLMapping(value = "/ModifierConsultation", methode = "POST")
+public ModelView ModifierConsultation(@Param("consultation") Consultation consultation, MaSession session) {
+    Consultation existante = consultationService.getConsultationById(consultation.getIdConsultation());
+    // verifierMedecin(existante, session);
+    Object idSession = session.getAttribute("IdMedecin");
+    if (idSession == null || !idSession.equals(existante.getMedecin().getIdMedecin())) {
+        throw new RuntimeException("Vous n'etes pas le medecin qui a fait cette consultation");
+    }else {
+
+    existante.setDateConsultation(consultation.getDateConsultation());
+    existante.setP(consultation.getP());
+    consultationService.modifierConsultation(existante);
+
+    PatientService patientService = new PatientService();
+    Patient p = patientService.getPatient(existante.getPatient().getIdPatient());
+        Map<String, ArrayList<Object>> donnee = new HashMap<>();
+        ArrayList<Object> donnnees1 = new ArrayList<>();
+        donnnees1.add(p.getAge());
+        donnnees1.add(p.getEmail());
+        donnnees1.add(p.getIdPatient());
+        donnnees1.add(p.getMotdePasse());
+        donnnees1.add(p.getNom());
+        donnnees1.add(p.getPrenom());
+        donnnees1.add(p.getDateNaissance());
+
+
+        donnee.put("donnepatient",donnnees1);
+        if(p != null){
+            return new ModelView("PatientDetail",donnee);
+        }else{
+            return new ModelView("PatientDetail",null);
+        }
+    }
+}
+
+@URLMapping(value = "/SupprimerConsultation", methode = "POST")
+public ModelView SupprimerConsultation(@Param("IdConsultation") String idConsultation, MaSession session) {
+    Consultation existante = consultationService.getConsultationById(idConsultation);
+    // verifierMedecin(existante, session);
+    Object idSession = session.getAttribute("IdMedecin");
+    if (idSession == null || !idSession.equals(existante.getMedecin().getIdMedecin())) {
+        throw new RuntimeException("Vous n'etes pas le medecin qui a fait cette consultation");
+    }else {
+    String idPatient = existante.getPatient().getIdPatient();
+
+    consultationService.supprimerConsultation(idConsultation);
+
+    PatientService patientService = new PatientService();
+    Patient p = patientService.getPatient(idPatient);
+        Map<String, ArrayList<Object>> donnee = new HashMap<>();
+        ArrayList<Object> donnnees1 = new ArrayList<>();
+        donnnees1.add(p.getAge());
+        donnnees1.add(p.getEmail());
+        donnnees1.add(p.getIdPatient());
+        donnnees1.add(p.getMotdePasse());
+        donnnees1.add(p.getNom());
+        donnnees1.add(p.getPrenom());
+        donnnees1.add(p.getDateNaissance());
+
+
+        donnee.put("donnepatient",donnnees1);
+        if(p != null){
+            return new ModelView("PatientDetail",donnee);
+        }else{
+            return new ModelView("PatientDetail",null);
+        }
+    }
+}
 }
