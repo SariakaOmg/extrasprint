@@ -56,16 +56,17 @@ public class MedicamentPosologieRepository {
     }
 
     public void AjouterMedicamentPosologie(MedicamentPosologie medicamentPosologie) {
-        String sql = "INSERT INTO MedicamentPosologie (IdMedicament, IdConsultation, DureeConsommationEnJour, maraina, Atoandro, Hariva) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO MedicamentPosologie (IdMedicamentPosologie ,IdMedicament, IdConsultation, DureeConsommationEnJour, maraina, Atoandro, Hariva) VALUES (?,?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setString(1, medicamentPosologie.getMedicament().getIdMedicament());
-            stmt.setString(2, medicamentPosologie.getConsultation().getIdConsultation());
-            stmt.setDouble(3, medicamentPosologie.getDurreeConsom());
-            stmt.setDouble(4, medicamentPosologie.getMaraina());
-            stmt.setDouble(5, medicamentPosologie.getAtoandro());
-            stmt.setDouble(6, medicamentPosologie.getHariva());
+            stmt.setString(1, medicamentPosologie.getIdMedicamentPosologie());
+            stmt.setString(1+1, medicamentPosologie.getMedicament().getIdMedicament());
+            stmt.setString(2+1, medicamentPosologie.getConsultation().getIdConsultation());
+            stmt.setDouble(3+1, medicamentPosologie.getDurreeConsom());
+            stmt.setDouble(4+1, medicamentPosologie.getMaraina());
+            stmt.setDouble(5+1, medicamentPosologie.getAtoandro());
+            stmt.setDouble(6+1, medicamentPosologie.getHariva());
 
             stmt.executeUpdate();
         } catch (SQLException e) {
