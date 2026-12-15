@@ -27,7 +27,7 @@
 <h1>Formulaire Ajout Ordonance</h1>
 <input type="hidden" name="IdConsultation_consultation_medicamentposologie" value="<%= IdConsultation.get(0) %>">
 <label for="medicament"> Medicament : </label>
-<select id="medicament" name="NomMedicament_medicament_medicamentposologie" required>
+<select id="medicament" name="IdMedicament_medicament_medicamentposologie" required>
   <option value="">-- Sélectionnez --</option>
   <% for (Object medicament : MedicamentList) { %>
     <option value="<%= ((java.util.List<?>) medicament).get(0) %>"><%= ((java.util.List<?>) medicament).get(1) %></option>

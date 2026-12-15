@@ -41,7 +41,7 @@ public class MedicamentPosologieRepository {
     public void AjouterMedicamentPosologie(MedicamentPosologie medicamentPosologie) {
         String sql = "INSERT INTO MedicamentPosologie (IdMedicament, IdConsultation, DureeConsommationEnJour, maraina, Atoandro, Hariva) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, medicamentPosologie.getMedicament().getIdMedicament());
             stmt.setString(2, medicamentPosologie.getConsultation().getIdConsultation());
