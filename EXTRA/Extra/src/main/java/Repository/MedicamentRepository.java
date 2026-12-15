@@ -14,15 +14,15 @@ public class MedicamentRepository {
 
     public ArrayList<Medicament> GetAllMedicament() {
         ArrayList<Medicament> medicaments = new ArrayList<>();
-        String sql = "SELECT IdMedicament, NomMedicament FROM Medicament";
+        String sql = "SELECT IdMedicament, libelle FROM Medicament";
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
                     Medicament medicament = new Medicament();
                     medicament.setIdMedicament(rs.getString("IdMedicament"));
-                    medicament.setNomMedicament(rs.getString("NomMedicament"));
+                    medicament.setNomMedicament(rs.getString("libelle"));
                     medicaments.add(medicament);
                 }
             }
