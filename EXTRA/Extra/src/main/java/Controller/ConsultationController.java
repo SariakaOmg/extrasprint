@@ -27,11 +27,19 @@ public class ConsultationController {
         ArrayList<Object> idCons = new ArrayList<>();
         idCons.add(medicamentposologie.getConsultation().getIdConsultation());
         model.put("IdConsultation", idCons);
-        ArrayList<Object> consultationData = new ArrayList<>();
-        // consultationData = consultationService.MettreDansArrayList(consultation);
-        consultationData.add("Oui");
-        model.put("medicamentPosologieList", consultationData);
-        return new ModelView("DetailConsultation", model);
+
+        ArrayList<Medicament> AllMedicament = medicamentService.GetAllMedicament();
+        ArrayList<Object> MedicamnetList = new ArrayList<>();
+        for (Medicament medicament : AllMedicament) {
+            ArrayList<Object> medicamentData = new ArrayList<>();
+            medicamentData.add(medicament.getIdMedicament());
+            medicamentData.add(medicament.getNomMedicament());
+            MedicamnetList.add(medicamentData);
+        }
+
+        model.put("MedicamentList", MedicamnetList);
+
+        return new ModelView("AjoutOrdonance", model);
     }
 
     @URLMapping(value = "/VersModifierOrdonnance", methode = "GET")

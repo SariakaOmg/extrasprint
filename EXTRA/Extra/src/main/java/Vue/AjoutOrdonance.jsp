@@ -33,11 +33,12 @@
     <option value="<%= ((java.util.List<?>) medicament).get(0) %>"><%= ((java.util.List<?>) medicament).get(1) %></option>
   <% } %>
 </select>
-Duree de Consommation (En jour) : <input type="text" name="dureeConsommation" min="1" required>
+Duree de Consommation (En jour) : <input type="text" name="durreeConsom_medicamentposologie" min="1" required>
 Maraina : <input type="text" name="Maraina_medicamentposologie" value="1">
 Atoandro : <input type="text" name="Atoandro_medicamentposologie" value="1">
 Hariva : <input type="text" name="Hariva_medicamentposologie" value="1">
 <input type="submit" value="Ajouter">
+<a href="<%= request.getContextPath() %>/consultationDetail?IdConsultation=<%= IdConsultation.size() > 0 ? IdConsultation.get(0) : "" %>">Retour</a>
 </form>
 </main>
 </body>
