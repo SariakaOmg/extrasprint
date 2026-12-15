@@ -111,4 +111,6 @@ ToDo:
         - le mdecin se connecte
 
 Todo A verifier :
-ILay pousse zero foana : 
+ - ILay pousse zero foana / et aussi la duree de consommation:
+ - Apres l ajout de consultation il y a quoi ? : 
+ 
