@@ -31,7 +31,7 @@ public class MedicamentPosologieRepository {
     }
     public ArrayList<MedicamentPosologie> GetAllMedicamentPosologie(String idConsultation) {
         ArrayList<MedicamentPosologie> medicamentPosologies = new ArrayList<>();
-        String sql = "SELECT IdMedicament, IdConsultation, DureeConsommationEnJour, IdConsultation, maraina, Atoandro, Hariva FROM MedicamentPosologie WHERE IdConsultation = ?";
+        String sql = "SELECT IdMedicamentPosologie, IdMedicament, IdConsultation, DureeConsommationEnJour, IdConsultation, maraina, Atoandro, Hariva FROM MedicamentPosologie WHERE IdConsultation = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
@@ -40,6 +40,7 @@ public class MedicamentPosologieRepository {
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
                     MedicamentPosologie medicamentPosologie = new MedicamentPosologie();
+                    medicamentPosologie.setIdMedicamentPosologie(rs.getString("IdMedicamentPosologie"));
                     medicamentPosologie.setMedicament(medicamentRepository.GetMedicamentById(rs.getString("IdMedicament")));
                     medicamentPosologie.setConsultation(consultationRepository.getConsultationById(rs.getString("IdConsultation")));
                     medicamentPosologie.setDurreeConsom(rs.getDouble("DureeConsommationEnJour"));

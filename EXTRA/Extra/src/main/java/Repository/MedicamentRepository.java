@@ -34,7 +34,7 @@ public class MedicamentRepository {
 
     public Medicament GetMedicamentById(String idMedicament) {
         Medicament medicament = null;
-        String sql = "SELECT IdMedicament, NomMedicament FROM Medicament WHERE IdMedicament = ?";
+        String sql = "SELECT IdMedicament, libelle FROM Medicament WHERE IdMedicament = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
@@ -44,7 +44,7 @@ public class MedicamentRepository {
                 if (rs.next()) {
                     medicament = new Medicament();
                     medicament.setIdMedicament(rs.getString("IdMedicament"));
-                    medicament.setNomMedicament(rs.getString("NomMedicament"));
+                    medicament.setNomMedicament(rs.getString("libelle"));
                 }
             }
         } catch (SQLException e) {
