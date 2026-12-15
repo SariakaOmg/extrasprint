@@ -12,9 +12,9 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 
 public class ConsultationRepository {
-    EtablissementRepository etablissementRepository;
-    PatientRepository patientRepository;
-    MedecinRepository medecinRepository;
+    EtablissementRepository etablissementRepository = new EtablissementRepository();
+    PatientRepository patientRepository = new PatientRepository();
+    MedecinRepository medecinRepository = new MedecinRepository();
 
     public String getDernierIdConsultation() {
         String sql = "SELECT IdConsultation FROM Consultation ORDER BY LENGTH(IdConsultation) DESC, IdConsultation DESC LIMIT 1";
