@@ -27,7 +27,11 @@ public class ConsultationController {
         ArrayList<Object> idCons = new ArrayList<>();
         idCons.add(medicamentposologie.getConsultation().getIdConsultation());
         model.put("IdConsultation", idCons);
-        return new ModelView("AjoutOrdonance", model);
+        ArrayList<Object> consultationData = new ArrayList<>();
+        consultationData = consultationService.MettreDansArrayList(consultation);
+        consultationData.add("Oui");
+        model.put("medicamentPosologieList", consultationData);
+        return new ModelView("DetailConsultation", model);
     }
 
     @URLMapping(value = "/VersModifierOrdonnance", methode = "GET")
@@ -57,19 +61,20 @@ public class ConsultationController {
         consultationService.ajouterConsultation(consultation);
         Map<String, ArrayList<Object>> model = new HashMap<>();
         ArrayList<Object> consultationData = new ArrayList<>();
-        consultationData.add(consultation.getIdConsultation());
-        consultationData.add(consultation.getDateConsultation());
-        consultationData.add(consultation.getPatient().getNom());
-        consultationData.add(consultation.getPatient().getPrenom());
-        consultationData.add(consultation.getP().getPousse());
-        consultationData.add(consultation.getP().getTemperature());
-        consultationData.add(consultation.getP().getTension());
-        Medecin medecin = medecinService.getMedecinById(consultation.getMedecin().getIdMedecin());
-        consultationData.add(medecin.getNom());
+        consultationData = consultationService.MettreDansArrayList(consultation);
+        // consultationData.add(consultation.getIdConsultation());
+        // consultationData.add(consultation.getDateConsultation());
+        // consultationData.add(consultation.getPatient().getNom());
+        // consultationData.add(consultation.getPatient().getPrenom());
+        // consultationData.add(consultation.getP().getPousse());
+        // consultationData.add(consultation.getP().getTemperature());
+        // consultationData.add(consultation.getP().getTension());
+        // Medecin medecin = medecinService.getMedecinById(consultation.getMedecin().getIdMedecin());
+        // consultationData.add(medecin.getNom());
 
-        consultationData.add(medecin.getEtablissement().getNomEtablissement());
-        consultationData.add(medecin.getEtablissement().getAdresseEtablissement());
-        consultationData.add(medecin.getIdMedecin());
+        // consultationData.add(medecin.getEtablissement().getNomEtablissement());
+        // consultationData.add(medecin.getEtablissement().getAdresseEtablissement());
+        // consultationData.add(medecin.getIdMedecin());
         consultationData.add("Oui");
         model.put("medicamentPosologieList", consultationData);
         return new ModelView("DetailConsultation", model);

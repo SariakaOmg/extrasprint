@@ -3,13 +3,34 @@ package main.java.Service;
 import java.util.ArrayList;
 
 import main.java.Model.Consultation;
+import main.java.Model.Medecin;
 import main.java.Model.Patient;
 import main.java.Repository.ConsultationRepository;
+import main.java.Service.*;
 
 public class ConsultationService{
     
     private ConsultationRepository consultationRepository;
+    private  MedecinService medecinService;
 
+    public ArrayList<Object> MettreDansArrayList(Consultation consultation){
+        ArrayList<Object> consultationData = new ArrayList<>();
+        consultationData.add(consultation.getIdConsultation());
+        consultationData.add(consultation.getDateConsultation());
+        consultationData.add(consultation.getPatient().getNom());
+        consultationData.add(consultation.getPatient().getPrenom());
+        consultationData.add(consultation.getP().getPousse());
+        consultationData.add(consultation.getP().getTemperature());
+        consultationData.add(consultation.getP().getTension());
+        Medecin medecin = medecinService.getMedecinById(consultation.getMedecin().getIdMedecin());
+        consultationData.add(medecin.getNom());
+
+        consultationData.add(medecin.getEtablissement().getNomEtablissement());
+        consultationData.add(medecin.getEtablissement().getAdresseEtablissement());
+        consultationData.add(medecin.getIdMedecin());
+
+        return consultationData;
+    }
     
     public ConsultationService() {
         this.consultationRepository = new ConsultationRepository();
