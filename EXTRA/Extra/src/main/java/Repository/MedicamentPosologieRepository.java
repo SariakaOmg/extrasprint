@@ -9,9 +9,26 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 
+import javax.print.DocFlavor.STRING;
+
 public class MedicamentPosologieRepository {
     MedicamentRepository medicamentRepository = new MedicamentRepository();
     ConsultationRepository consultationRepository = new ConsultationRepository();
+
+    public String GetDernierIdMedocPoslogie(){
+        String requete = "SELECT IdMedicamentPosologie FROM MedicamentPosologie ORDER BY LENGTH(IdMedicamentPosologie) DESC, IdMedicamentPosologie DESC LIMIT 1";
+         try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(requete);
+         ResultSet rs = stmt.executeQuery()) {
+
+        if (rs.next()) {
+            return rs.getString("IdMedicamentPosologie");
+        }
+        return ""; // table vide
+    } catch (SQLException e) {
+        throw new RuntimeException("Erreur lors de la récupération du dernier id patient : " + e.getMessage(), e);
+    }
+    }
     public ArrayList<MedicamentPosologie> GetAllMedicamentPosologie(String idConsultation) {
         ArrayList<MedicamentPosologie> medicamentPosologies = new ArrayList<>();
         String sql = "SELECT IdMedicament, IdConsultation, DureeConsommationEnJour, IdConsultation, maraina, Atoandro, Hariva FROM MedicamentPosologie WHERE IdConsultation = ?";

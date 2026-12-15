@@ -16,7 +16,22 @@ public class MedicamentPosologieService {
         return medicamentPosologieRepository.GetAllMedicamentPosologie(idConsultation);
     }
 
+    public void GenererIdNouveau(main.java.Model.MedicamentPosologie medicamentPosologie){
+        String dernier = medicamentPosologieRepository.GetDernierIdMedocPoslogie();
+        String nouveauId = "";
+        if(dernier.equals("")){
+            nouveauId = "MEP0";
+        }else{
+            String nombre = dernier.replaceAll("\\D+", "");
+            int ind = Integer.parseInt(nombre);
+            ind++;
+            nouveauId = "MEP"+ind;
+        }
+        medicamentPosologie.setIdMedicamentPosologie(nouveauId);
+    }
+
     public void AjouterMedicamentPosologie(main.java.Model.MedicamentPosologie medicamentPosologie) {
+        GenererIdNouveau(medicamentPosologie);
         medicamentPosologieRepository.AjouterMedicamentPosologie(medicamentPosologie);
     }
 }
