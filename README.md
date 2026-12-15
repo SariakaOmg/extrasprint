@@ -113,5 +113,5 @@ ToDo:
 Todo A verifier :
  - ILay pousse zero foana / et aussi la duree de consommation: ok
  - Apres l ajout de consultation il y a quoi ? : ok
- - Ver Modifier consultation : 
+ - Vers Modifier consultation : 
 
