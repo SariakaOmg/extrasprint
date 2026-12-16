@@ -27,7 +27,7 @@ public class Consumer {
     private static final String QUEUE_NAME = "ids_queue";
     private static final Pattern ID_PATTERN = Pattern.compile("\"id\"\\s*:\\s*\"?([^\",}\\s]+)\"?");
 
-    static final String URL_FICHE   = "http://172.28.176.29:8081/Extra/patient?idPatient=";   // contenu du QR code
+    static final String URL_FICHE   = "http://10.81.201.29:8081/Extra/patient?idPatient=";   // contenu du QR code
     static final String DOSSIER_CDN = "/usr/local/cdn/patient";         
 
 
