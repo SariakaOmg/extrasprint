@@ -116,3 +116,13 @@ Todo A verifier :
  - Vers Modifier consultation : ok
  - A tester :
 
+
+TP Janvier :
+    - Pipeline donnee : Lalana donnee , Capture donnee -> traitement -> utilisateurs finaux 
+
+Application/Utilisation de donnee :
+1_Standard 
+2_Machine Learning (Classification, prediction) => 
+3_DataWareHouse(Anaty base de donnee relationnelle)=> tableau de bord => 
+4_
+
