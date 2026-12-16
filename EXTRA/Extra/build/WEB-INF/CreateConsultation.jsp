@@ -16,7 +16,7 @@
     Les Parametres du Patient :
     Tension : <input type="text" name="Tension_p_consultation" required><br>
     Temperature : <input type="text" name="Temperature_p_consultation" required><br>
-    Pousse : <input type="text" name="Pousse_p_consultationn" required><br>
+    Pousse : <input type="text" name="Pousse_p_consultation" required><br>
     <button type="submit">Créer Consultation</button>
     </form>
 </body>

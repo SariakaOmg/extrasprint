@@ -44,6 +44,11 @@
    <% if (listeOrdonance.get(11).equals("Oui")) { %>
     <a href="<%= request.getContextPath() %>/VersModifierOrdonnance?IdConsultation=<%= listeOrdonance.get(0) %>">Ajouter cette ordonnance</a>
     <a href="<%= request.getContextPath() %>/VersModifierConsultation?IdConsultation=<%= listeOrdonance.get(0) %>">Modifier cette Consultation</a>
+    <form action="<%= request.getContextPath() %>/SupprimerConsultation" method="post"
+      onsubmit="return confirm('Supprimer cette consultation et son ordonnance ?');">
+    <input type="hidden" name="IdConsultation" value="<%= listeOrdonance.get(0) %>">
+    <button type="submit">Supprimer cette Consultation</button>
+    </form>
     <% } else { %>
     <h3>Vous n'etes pas le medecin qui a fait cette consultation, vous ne pouvez pas modifier cette ordonnance.</h3>
     <% } %>
