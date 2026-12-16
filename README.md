@@ -126,5 +126,7 @@ Application/Utilisation de donnee :
 3_DataWareHouse(Anaty base de donnee relationnelle)=> tableau de bord => 
 4_Big Data
 
+Etape 1 : Collecte / Ingestion
+Source de Donnee : fichier, base , ..
 
 
