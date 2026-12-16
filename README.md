@@ -127,6 +127,9 @@ Application/Utilisation de donnee :
 4_Big Data
 
 Etape 1 : Collecte / Ingestion
-Source de Donnee : fichier, base , ..
+- Source de Donnee : fichier, base , ..
+- Manala Doublon  : 
+    - oe Ralolona est meme client que Ralolla
+- Mamorona id unique pour chaque fournisseur unique
 
 
