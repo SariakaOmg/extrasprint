@@ -137,7 +137,8 @@ Migenerer anaty base sql , postgres sql, excel
  Mysql :
     Id_forns, libelle,addresse,Cat_frns(SA, SARL, SARLU , vide (si ce n est pas societe)), date naissance, genre
  PostgresSQl :
-    Id, Nom, prenom, Societe, Date naissance, Lieu naissance, addresse, genre
- 
+    Id, Nom, prenom, Societe, Date naissance, Lieu naissance, addresse, tel
+ Excel :
+    nif, stat, cin , libelle, tel
 
 
