@@ -133,3 +133,8 @@ Etape 1 : Collecte / Ingestion
 - Mamorona id unique pour chaque fournisseur unique
 
 
+Migenerer anaty base sql , postgres sql, excel
+    Anarany : 
+    Column : 
+
+
